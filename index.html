@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Café Andino — Tu Cafetería Dinámica</title>
+  <meta name="description" content="Sitio web dinámico de cafetería con login, carrito y checkout. 100% en un solo archivo." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css.css">
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M6 12a6 6 0 0 1 6-6h7v3a6 6 0 0 1-6 6H6Z" fill="#c78b4e"/>
+            <path d="M4 18h11a5 5 0 0 0 5-5V6" stroke="#efefef" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <span> <a href="indexfinal.html">Café Andino</a></span>
+      </div>
+      <div class="actions">
+        <span id="greeting" class="pill">Invitado</span>
+        <button id="loginBtn" class="btn" title="Iniciar sesión / Registrarse">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm-9 9a9 9 0 1 1 18 0v1H3v-1Z" stroke="#e9e9ef" stroke-width="1.4"/></svg>
+          <span>Login</span>
+        </button>
+        <button id="logoutBtn" class="btn" style="display:none">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 12h12m0 0-3-3m3 3-3 3" stroke="#e9eef" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Salir</span>
+        </button>
+        <button id="cartBtn" class="btn brand" title="Abrir carrito">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 5h2l2 12h10l2-9H6" stroke="#1a0f06" stroke-width="1.6"/><circle cx="10" cy="20" r="1.6" fill="#1a0f06"/><circle cx="17" cy="20" r="1.6" fill="#1a0f06"/></svg>
+          <span>Carrito</span>
+          <span id="cartCount" class="pill" style="background:#1a0f06;color:#fff;font-size:11px;padding:1px 6px;display:none">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-card">
+        <h1>Tu pausa ☕ con sabor andino</h1>
+        <p>Ordena café de especialidad, bebidas frías y postres artesanales. Carrito dinámico, login y checkout en segundos.</p>
+        <div class="search-row">
+          <input id="search" class="input" placeholder="Buscar (ej. capuchino, chocolate, cheesecake)" aria-label="Buscar productos" />
+          <select id="category">
+            <option value="">Todas las categorías</option>
+            <option value="Café">Café</option>
+            <option value="Frías">Bebidas frías</option>
+            <option value="Postres">Postres</option>
+            <option value="Snacks">Snacks</option>
+          </select>
+          <button id="clearFilters" class="btn" title="Limpiar filtros">Limpiar</button>
+        </div>
+      </div>
+      <div class="hero-card">
+       <h2 style="margin:0 0 6px">Mensajes</h2>
+<ul style="margin:0;padding-left:18px;color:#e7e7ec">
+  <li>Gracias por visitarnos. Tu opinión es importante.</li>
+  <li>Revisa el menú para encontrar tus favoritos.</li>
+  <li>¿Primera vez? Crea una cuenta y guarda tu pedido.</li>
+</ul>
+
+        <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
+          <span class="pill">Entrega en 25–35 min</span>
+          <span class="pill">Pago: Efectivo / QR</span>
+          <span class="pill">Café de altura</span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 style="margin:8px 0 10px">Menú</h2>
+      <div id="grid" class="grid" role="list"></div>
+    </section>
+  </main>
+
+  <!-- Drawer Carrito -->
+  <aside id="drawer" class="drawer" aria-hidden="true" aria-label="Carrito de compras">
+    <header class="container nav" style="padding:12px 16px">
+      <strong>Tu Carrito</strong>
+      <button id="closeCart" class="btn">Cerrar</button>
+    </header>
+    <div class="body">
+      <div id="cartList"></div>
+      <div class="summary">
+        <div style="display:flex;justify-content:space-between;font-size:18px;margin-top:6px">
+          <span>Total</span><strong id="grandTotal">Bs 0</strong>
+        </div>
+      </div>
+    </div>
+    <div style="padding:14px;border-top:1px solid #23232a;display:flex;gap:8px">
+      <button id="checkoutBtn" class="btn brand" style="flex:1">Ir a pagar</button>
+      <button id="clearCartBtn" class="btn" style="flex:.6">Vaciar</button>
+    </div>
+  </aside>
+
+  <!-- Modal Login -->
+  <div id="loginModal" class="modal" aria-hidden="true">
+    <div class="dialog" role="dialog" aria-labelledby="loginTitle">
+      <h2 id="loginTitle">Accede a tu cuenta</h2>
+      <p class="muted" style="margin:0 0 12px">Inicia sesión o regístrate para guardar tu carrito y pedidos.</p>
+
+      <!-- Aquí cambiamos a fila -->
+      <div class="form-row">
+        <div class="form-group">
+          <label for="userField">Usuario</label>
+          <input id="userField" class="input" placeholder="" autocomplete="off" />
+        </div>
+        <div class="form-group">
+          <label for="passField">Contraseña</label>
+          <input id="passField" class="input" type="password" placeholder="" autocomplete="off" />
+        </div>
+      </div>
+
+      <div class="button-group">
+        <button id="doLogin" class="btn brand">Iniciar sesión</button>
+        <button id="doRegister" class="btn">Registrarme</button>
+        <button id="closeLogin" class="btn ml-auto">Cerrar</button>
+      </div>
+
+      <p class="muted" style="font-size:12px;margin-top:10px">Demo sin servidor: los datos se guardan en tu navegador.</p>
+    </div>
+  </div>
+
+  <!-- Modal Checkout -->
+  <div id="checkoutModal" class="modal" aria-hidden="true">
+    <div class="dialog" role="dialog" aria-labelledby="checkoutTitle">
+      <h2 id="checkoutTitle">Finalizar compra</h2>
+      <div class="grid-2">
+        <div>
+          <label>Nombre</label>
+          <input id="ckName" class="input" placeholder="Tu nombre" />
+        </div>
+        <div>
+          <label>Teléfono</label>
+          <input id="ckPhone" class="input" placeholder="700-00000" />
+        </div>
+        <div>
+          <label>Dirección</label>
+          <input id="ckAddr" class="input" placeholder="Calle, número, zona" />
+        </div>
+        <div>
+          <label>Método de pago</label>
+          <select id="ckPay">
+            <option>Efectivo</option>
+            <option>QR</option>
+          </select>
+        </div>
+      </div>
+      <div class="summary" style="margin-top:12px">
+        <div style="display:flex;justify-content:space-between"><span>Total a pagar</span><strong id="ckTotal">Bs 0</strong></div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:12px">
+        <button id="placeOrder" class="btn brand">Confirmar pedido</button>
+        <button id="closeCheckout" class="btn" style="margin-left:auto">Cancelar</button>
+      </div>
+      <p class="muted" style="font-size:12px;margin-top:10px">Al confirmar, recibirás tu código de pedido.</p>
+    </div>
+  </div>
+
+  <!-- Modal Comentarios -->
+  <div id="commentModal" class="modal" aria-hidden="true">
+    <div class="dialog" role="dialog" aria-labelledby="commentTitle">
+      <h2 id="commentTitle">Comentarios</h2>
+      <div id="commentList" style="max-height:200px; overflow:auto; margin-bottom:12px; padding:0 14px;"></div>
+      <textarea id="newComment" class="input" rows="3" placeholder="Deja tu comentario..." ></textarea>
+      <div style="display:flex;gap:8px;margin-top:12px; padding:0 14px;">
+        <button id="addCommentBtn" class="btn brand">Agregar</button>
+        <button id="closeComment" class="btn" style="margin-left:auto">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <footer class="container">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <div>© <span id="year"></span> Café Andino. Todos los derechos reservados.</div>
+      <div class="pill">Hecho con ♥ para Bolivia</div>
+    </div>
+  </footer>
+
+  <script src="javaS.js"></script>
+</body>
+</html>

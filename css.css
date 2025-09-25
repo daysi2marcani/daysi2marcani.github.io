@@ -1,0 +1,190 @@
+:root{
+  --bg:#0f0f10; --card:#17171a; --muted:#8b8b91; --text:#f6f7fb; --brand:#c78b4e; --brand-2:#996633; --ok:#23c55e; --err:#ef4444;
+  --ring: 0 0 0 3px rgba(199,139,78,.35);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial,sans-serif;background:linear-gradient(180deg,#0e0e10,#121214);color:var(--text)}
+a{color:inherit}
+.container{max-width:1100px;margin:0 auto;padding:24px}
+header{position:sticky;top:0;z-index:20;background:rgba(15,15,16,.7);backdrop-filter: blur(8px);border-bottom:1px solid #222}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700}
+.brand .logo{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:conic-gradient(from 210deg, #2b1d10, #20140a);border:1px solid #302214;box-shadow:inset 0 0 0 2px #2b1d10,0 4px 16px rgba(0,0,0,.35)}
+.brand span{letter-spacing:.3px;font-size:18px}
+.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid #2a2a2f;background:#1a1a1f;color:var(--text);padding:10px 14px;border-radius:12px;cursor:pointer;transition:.2s;user-select:none;font-size:14px}
+.btn:hover{transform:translateY(-1px);background:#1e1e25}
+.btn:active{transform:translateY(0)}
+.btn.brand{background:linear-gradient(180deg,#c78b4e,#b07a43);border-color:#a56e37;color:#160d05}
+.btn.brand:hover{filter:brightness(1.03)}
+.pill{font-size:12px;padding:2px 8px;border-radius:999px;background:#232328;border:1px solid #2a2a2f;color:#c9c9cf}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center;padding:28px 0}
+.hero-card{background:radial-gradient(1200px 400px at 0% 0%,rgba(199,139,78,.15),transparent),var(--card);border:1px solid #26262b;border-radius:20px;padding:22px;box-shadow:0 15px 40px rgba(0,0,0,.25)}
+.hero h1{margin:0 0 10px;font-size:36px;line-height:1.15}
+.hero p{margin:0;color:#d2d2d8}
+.search-row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.input,select, textarea{flex:1;background:#121216;border:1px solid #2a2a2f;color:var(--text);padding:12px 12px;border-radius:12px;outline:none;min-width:0}
+.input:focus,select:focus,textarea:focus{box-shadow:var(--ring);border-color:#584024}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+.card{background:var(--card);border:1px solid #26262b;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.thumb{height:150px;background:#1d1d22;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.thumb img{width:100%; height:100%; object-fit:cover}
+.card h3{margin:14px 14px 6px;font-size:16px}
+.muted{margin:0 14px;color:var(--muted);font-size:13px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 14px 14px}
+.price{font-weight:700}
+.empty{opacity:.9;border:1px dashed #2f2f35;border-radius:14px;padding:22px;text-align:center}
+/* Drawer carrito */
+.drawer{position:fixed;top:0;right:-420px;width:380px;max-width:92vw;height:100dvh;background:#141417;border-left:1px solid #2b2b31;box-shadow:-20px 0 50px rgba(0,0,0,.4);transition:.25s ease;z-index:40;display:flex;flex-direction:column}
+.drawer.open{right:0}
+.drawer header{position:sticky;top:0;background:#141417;border-bottom:1px solid #23232a}
+.drawer .body{flex:1;overflow:auto;padding:16px}
+.cart-item{display:grid;grid-template-columns:48px 1fr auto;gap:10px;align-items:center;padding:10px;border:1px solid #24242b;border-radius:12px;margin-bottom:10px;background:#18181c}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:26px;height:26px;border-radius:8px;border:1px solid #2a2a31;background:#202026;color:var(--text);cursor:pointer}
+.summary{border-top:1px dashed #2a2a2f;margin-top:8px;padding-top:10px;color:#d7d7dc}
+/* Modal base */
+.modal{position:fixed;inset:0;display:none;place-items:center;background:rgba(0,0,0,.55);backdrop-filter:blur(4px);z-index:50}
+.modal.show{display:grid}
+.dialog{width:520px;max-width:94vw;background:var(--card);border:1px solid #26262b;border-radius:18px;padding:18px 18px 22px;color:var(--text);display:flex;flex-direction:column;gap:8px}
+.dialog h2{margin:0;font-size:18px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);padding:12px 22px;background:var(--card);border-radius:12px;border:1px solid #26262b;color:#fefefe;font-weight:500;font-size:14px;opacity:0;pointer-events:none;transition:.3s}
+.toast.show{opacity:1;pointer-events:auto}
+footer{padding:24px 0;color:#999;font-size:12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+
+/* Estilos específicos para el modal de Finalizar Compra */
+#checkoutModal .dialog {
+  background: var(--card);
+  border: 1px solid #2a2a2f;
+  border-radius: 16px;
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.4);
+  padding: 22px;
+  color: var(--text);
+}
+
+/* Reorganizamos los inputs en dos columnas */
+#checkoutModal .grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* Estilo uniforme para labels e inputs */
+#checkoutModal label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 4px;
+  color: #e0e0e0;
+}
+
+#checkoutModal input,
+#checkoutModal select {
+  width: 100%;
+  padding: 10px 12px;
+  background-color: #121216;
+  border: 1px solid #2a2a2f;
+  border-radius: 10px;
+  font-size: 14px;
+  color: var(--text);
+  transition: border 0.2s, box-shadow 0.2s;
+}
+
+#checkoutModal input:focus,
+#checkoutModal select:focus {
+  border-color: var(--brand-2);
+  box-shadow: var(--ring);
+  outline: none;
+}
+
+/* Resumen del pago */
+#checkoutModal .summary {
+  border-top: 1px solid #2a2a2f;
+  margin-top: 20px;
+  padding-top: 10px;
+  font-size: 15px;
+}
+
+/* Botones */
+#checkoutModal button {
+  padding: 10px 16px;
+  font-size: 14px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+#checkoutModal .btn.brand {
+  background: linear-gradient(180deg, #c78b4e, #b07a43);
+  border: 1px solid #a56e37;
+  color: #160d05;
+  transition: background 0.3s;
+}
+
+#checkoutModal .btn.brand:hover {
+  filter: brightness(1.05);
+}
+
+#checkoutModal .btn {
+  background-color: #1a1a1f;
+  border: 1px solid #2a2a2f;
+  color: var(--text);
+}
+
+#checkoutModal .btn:hover {
+  background-color: #23232a;
+}
+
+#checkoutModal .muted {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 10px;
+}
+
+
+@media (max-width:992px){
+  .hero{grid-template-columns:1fr;gap:18px}
+  .search-row{flex-direction:column}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .dialog{width:90%}
+  .cart-item{grid-template-columns:40px 1fr auto}
+}
+
+@media (max-width:600px){
+  .grid{grid-template-columns:1fr}
+  .hero h1{font-size:28px}
+  .hero-card h2{font-size:18px}
+  .hero-card p{font-size:14px}
+  .btn{padding:8px 10px;font-size:13px}
+  .brand span{font-size:16px}
+  .pill{font-size:11px;padding:2px 6px}
+  .qty button{width:24px;height:24px}
+  .cart-item{grid-template-columns:36px 1fr auto;gap:6px;padding:8px}
+  header, .nav{flex-direction:column;align-items:flex-start;gap:6px}
+  .actions{flex-wrap:wrap;gap:6px;width:100%}
+}
+/* Estilo para campos en horizontal */
+.form-row {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.form-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Botones bien alineados y espaciados */
+.button-group {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+.ml-auto {
+  margin-left: auto;
+}
+
